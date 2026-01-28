@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 2: Los Problemas de la Filosofía</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            height: 90vh;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow-y: auto;
+            padding: 60px 40px;
+            position: relative;
+            animation: slideIn 0.3s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* COLORES ESCOLARIS */
+        .color-primary { color: #db6015; }
+        .color-secondary { color: #f7be00; }
+        .color-dark { color: #244b5a; }
+        .color-accent { color: #993921; }
+
+        .bg-primary { background: linear-gradient(135deg, #db6015 0%, #f7be00 100%); }
+        .bg-dark { background: #244b5a; }
+
+        /* TIPOGRAFÍA */
+        h1 {
+            font-size: 3em;
+            font-weight: bold;
+            color: #244b5a;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #db6015;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #f7be00;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #244b5a;
+            margin: 20px 0 15px 0;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        /* PORTADA */
+        .portada {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%);
+        }
+
+        .portada h1 {
+            font-size: 3.5em;
+            color: #244b5a;
+            margin: 30px 0;
+        }
+
+        .portada-icon {
+            font-size: 120px;
+            margin: 30px 0;
+        }
+
+        .portada-meta {
+            font-size: 1.3em;
+            color: #db6015;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .portada-message {
+            font-size: 1.2em;
+            color: #244b5a;
+            font-style: italic;
+            margin-top: 30px;
+            max-width: 700px;
+        }
+
+        /* NAVEGACIÓN */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            background: #db6015;
+            color: white;
+            border: none;
+            font-size: 3em;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            flex: 0 0 auto;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: #f7be00;
+            color: #244b5a;
+            transform: scale(1.15);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+            color: #244b5a;
+            font-size: 1.1em;
+        }
+
+        /* OBJETIVOS */
+        .objetivo-item {
+            background: #f0f8ff;
+            border-left: 5px solid #db6015;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .objetivo-item p {
+            margin: 0;
+            color: #244b5a;
+        }
+
+        /* CONTENIDO */
+        .content-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .content-block {
+            background: #f9f9f9;
+            border: 2px solid #f7be00;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        /* PALABRAS CLAVE */
+        .keyword-item {
+            background: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-item h4 {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .keyword-item p {
+            color: white;
+            margin: 0;
+        }
+
+        /* ACTIVIDADES */
+        .activity-container {
+            margin: 20px 0;
+        }
+
+        .question {
+            background: #f0f8ff;
+            border: 2px solid #244b5a;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .question p {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #244b5a;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #db6015;
+            color: #244b5a;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            background: #f7be00;
+            border-color: #244b5a;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .option-btn.selected-correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .option-btn.selected-incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        /* RETROALIMENTACIÓN */
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1em;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            color: #c62828;
+        }
+
+        .feedback-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .retry-btn {
+            background: #db6015;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            background: #f7be00;
+            color: #244b5a;
+        }
+
+        /* JUEGO EDUCATIVO */
+        .game-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .game-card {
+            background: white;
+            border: 3px solid #db6015;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #244b5a;
+        }
+
+        .game-card:hover {
+            background: #f7be00;
+            transform: scale(1.05);
+        }
+
+        .game-card.matched {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        /* EXPLORACIÓN VISUAL */
+        .explore-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .explore-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .explore-btn {
+            background: #db6015;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .explore-btn:hover {
+            background: #f7be00;
+            color: #244b5a;
+            transform: scale(1.05);
+        }
+
+        .explore-content {
+            background: white;
+            border: 2px solid #db6015;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .explore-content.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        /* CIERRE Y METACOGNICIÓN */
+        .reflection-box {
+            background: linear-gradient(135deg, #db6015 0%, #f7be00 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .reflection-box h3 {
+            color: white;
+        }
+
+        .reflection-input {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .success-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+
+            p {
+                font-size: 1em;
+            }
+
+            .game-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-btn {
+                font-size: 2em;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <div class="slide active portada">
+            <h1>Los Problemas de la Filosofía</h1>
+            <div class="portada-icon">🧠</div>
+            <div class="portada-meta">
+                <p>Materia: Filosofía</p>
+                <p>Grado: 4° Bachillerato</p>
+                <p>Lección 2</p>
+            </div>
+            <p class="portada-message">
+                "La cosa más difícil es conocernos a nosotros mismo; lo más fácil es hablar de los demás."<br>
+                <strong>— Tales de Mileto</strong>
+            </p>
+            <p style="margin-top: 40px; font-size: 1.15em; color: #db6015; font-weight: bold;">
+                ¡Bienvenido a esta nueva aventura de aprendizaje!
+            </p>
+            <div class="nav-buttons" style="width: 100%; justify-content: center;">
+                <button class="nav-btn" onclick="nextSlide()" style="flex: 0;">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 2: OBJETIVOS -->
+        <div class="slide">
+            <h2>Objetivos de Aprendizaje</h2>
+            <p style="color: #244b5a; margin-bottom: 30px;">
+                Al finalizar esta lección podrás:
+            </p>
+            
+            <div class="objetivo-item">
+                <p>✅ <strong>Identificar</strong> las disciplinas relacionadas con la filosofía y entender su importancia.</p>
+            </div>
+            
+            <div class="objetivo-item">
+                <p>✅ <strong>Reconocer</strong> los problemas fundamentales de la filosofía en tu vida cotidiana.</p>
+            </div>
+            
+            <div class="objetivo-item">
+                <p>✅ <strong>Conocer</strong> la evolución histórica de la filosofía y sus aplicaciones prácticas.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">2</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+        <div class="slide">
+            <h2>Activación de Conocimientos Previos</h2>
+            <p style="color: #244b5a; margin-bottom: 30px;">
+                Reflexiona sobre estas preguntas antes de avanzar:
+            </p>
+
+            <div class="question">
+                <p>❓ ¿Qué es un problema para ti?</p>
+                <p style="font-size: 0.95em; color: #666; font-weight: normal;">
+                    Piensa en algo que te resulte difícil de resolver o una pregunta sin respuesta clara.
+                </p>
+            </div>
+
+            <div class="question">
+                <p>❓ ¿Has tenido dudas sobre quién eres o cuál es tu propósito?</p>
+                <p style="font-size: 0.95em; color: #666; font-weight: normal;">
+                    Esas dudas y preguntas son el comienzo de la filosofía.
+                </p>
+            </div>
+
+            <div class="question">
+                <p>❓ ¿Cómo crees que la ciencia y la filosofía están relacionadas?</p>
+                <p style="font-size: 0.95em; color: #666; font-weight: normal;">
+                    Piensa en cómo ambas buscan entender el mundo.
+                </p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">3</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: PALABRAS CLAVE -->
+        <div class="slide">
+            <h2>Palabras Clave</h2>
+            <p style="color: #244b5a; margin-bottom: 30px;">
+                Conceptos fundamentales que debes conocer:
+            </p>
+
+            <div class="keyword-item">
+                <h4>🔑 Problema</h4>
+                <p>Una situación que se presenta como una dificultad a superar, una incógnita a resolver o un obstáculo que debemos sortear para lograr un objetivo. Los problemas son los motivos que nos impulsan a buscar soluciones inteligentes.</p>
+            </div>
+
+            <div class="keyword-item">
+                <h4>🔑 Investigación</h4>
+                <p>La búsqueda sistemática y reflexiva de respuestas. Sin problemas no habría investigación, porque estos motivan nuestra observación del entorno y nos guían en la búsqueda de soluciones.</p>
+            </div>
+
+            <div class="keyword-item">
+                <h4>🔑 Reflexión Filosófica</h4>
+                <p>El acto de pensar profundamente sobre un tema, cuestionarnos a nosotros mismos y analizar desde múltiples perspectivas. La filosofía no solo recoge información, sino que reflexiona sobre ella.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">4</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: ¿QUÉ ES UN PROBLEMA FILOSÓFICO? -->
+        <div class="slide">
+            <h2>¿Qué es un Problema Filosófico?</h2>
+            
+            <div class="content-block">
+                <p><strong>Un problema</strong> es cualquier situación que se nos presenta como:</p>
+                <ul style="margin-left: 30px; margin-top: 15px;">
+                    <li><strong>Una dificultad a superar</strong> — algo que no entendemos claramente</li>
+                    <li><strong>Una incógnita a resolver</strong> — una pregunta sin respuesta evidente</li>
+                    <li><strong>Un escollo a sortear</strong> — un obstáculo en nuestro camino</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>💡 La Importancia del Problema</h3>
+                <p>Los problemas son el <strong>comienzo de cualquier investigación</strong>. Sin ellos:</p>
+                <ul style="margin-left: 30px; margin-top: 15px;">
+                    <li>No observaríamos nuestro entorno con interés</li>
+                    <li>No ajustaríamos nuestras conductas</li>
+                    <li>No buscaríamos respuestas y soluciones</li>
+                </ul>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">5</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 6: PROBLEMAS FUNDAMENTALES -->
+        <div class="slide">
+            <h2>Problemas Fundamentales de la Filosofía</h2>
+            
+            <div class="content-block">
+                <h3>¿Quién soy?</h3>
+                <p>Preguntas sobre nuestra identidad, naturaleza y esencia como seres humanos.</p>
+            </div>
+
+            <div class="content-block">
+                <h3>¿Qué es lo real?</h3>
+                <p>Exploración de la naturaleza de la realidad, el ser y la existencia (Ontología).</p>
+            </div>
+
+            <div class="content-block">
+                <h3>¿Cómo conozco?</h3>
+                <p>Investigación sobre el conocimiento, la razón y los límites de nuestra comprensión (Epistemología).</p>
+            </div>
+
+            <div class="content-block">
+                <h3>¿Cómo debo actuar?</h3>
+                <p>Reflexión sobre la moral, la ética y lo que es correcto o incorrecto en nuestras acciones.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">6</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 7: TIPOS DE FILOSOFÍA -->
+        <div class="slide">
+            <h2>Tipos de Filosofía</h2>
+            
+            <div class="content-block" style="background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%); border: 2px solid #db6015;">
+                <h3 style="color: #db6015;">Filosofía Teórica</h3>
+                <p><strong>Se ocupa principalmente del ser y la realidad.</strong></p>
+                <p style="margin-top: 10px;">Presenta dos aspectos:</p>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>Ontología</strong> — estudio del ser y la existencia</li>
+                    <li><strong>Epistemología</strong> — estudio del conocimiento</li>
+                </ul>
+            </div>
+
+            <div class="content-block" style="background: linear-gradient(135deg, #fff0e8 0%, #ffe8d8 100%); border: 2px solid #f7be00;">
+                <h3 style="color: #f7be00;">Filosofía Práctica</h3>
+                <p><strong>Estudia todo lo hecho por el hombre y la acción humana.</strong></p>
+                <p style="margin-top: 10px;">Comprende temas como:</p>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li>Ética — lo correcto e incorrecto</li>
+                    <li>Política — la organización social</li>
+                    <li>Religión — creencias y espiritualidad</li>
+                    <li>Historia — eventos y civilizaciones</li>
+                </ul>
+            </div>
+
+            <div class="content-block" style="background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%); border: 2px solid #244b5a;">
+                <h3 style="color: #244b5a;">Filosofía Aplicada</h3>
+                <p><strong>Aplica la filosofía teórica y práctica a situaciones específicas y contemporáneas.</strong></p>
+                <p style="margin-top: 10px;">Ejemplos: bioética, filosofía del derecho, estética.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">7</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 8: EXPLORACIÓN VISUAL -->
+        <div class="slide">
+            <h2>Exploración: La Filosofía en Acción</h2>
+            
+            <div class="explore-section">
+                <div class="explore-icon">🔍</div>
+                <h3 style="color: #244b5a;">Haz clic para explorar cada disciplina</h3>
+                <p style="color: #666; margin: 20px 0;">Descubre cómo la filosofía se relaciona con diferentes áreas del conocimiento:</p>
+                
+                <button class="explore-btn" onclick="toggleExplore('ontologia')">Ontología</button>
+                <button class="explore-btn" onclick="toggleExplore('epistemologia')">Epistemología</button>
+                <button class="explore-btn" onclick="toggleExplore('etica')">Ética</button>
+                <button class="explore-btn" onclick="toggleExplore('logica')">Lógica</button>
+
+                <div id="ontologia-content" class="explore-content">
+                    <h4 style="color: #db6015;">Ontología</h4>
+                    <p><strong>El estudio del ser y la existencia.</strong></p>
+                    <p style="margin-top: 10px;">Responde preguntas como: ¿Qué es el ser? ¿Qué existe realmente? ¿Hay una esencia en las cosas? La ontología es fundamental porque todas las demás disciplinas filosóficas dependen de cómo entendemos la realidad y el ser.</p>
+                </div>
+
+                <div id="epistemologia-content" class="explore-content">
+                    <h4 style="color: #db6015;">Epistemología</h4>
+                    <p><strong>El estudio del conocimiento.</strong></p>
+                    <p style="margin-top: 10px;">Responde preguntas como: ¿Cómo conocemos? ¿Cuáles son los límites del conocimiento? ¿Qué es la verdad? La epistemología nos ayuda a entender cómo confiamos en lo que sabemos y cómo distinguimos el conocimiento verdadero de la ignorancia.</p>
+                </div>
+
+                <div id="etica-content" class="explore-content">
+                    <h4 style="color: #db6015;">Ética</h4>
+                    <p><strong>El estudio de la moral y el comportamiento correcto.</strong></p>
+                    <p style="margin-top: 10px;">Responde preguntas como: ¿Qué es lo bueno? ¿Cómo debo actuar? ¿Qué es la virtud? La ética nos guía en nuestras decisiones cotidianas y nos ayuda a vivir de manera responsable y consciente.</p>
+                </div>
+
+                <div id="logica-content" class="explore-content">
+                    <h4 style="color: #db6015;">Lógica</h4>
+                    <p><strong>El estudio del razonamiento correcto.</strong></p>
+                    <p style="margin-top: 10px;">Responde preguntas como: ¿Cómo razonamos correctamente? ¿Qué hace que un argumento sea válido? La lógica es la herramienta que todos los filósofos usan para pensar claramente y construir argumentos sólidos.</p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">8</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 9: ACTIVIDAD DE COMPRENSIÓN 1 -->
+        <div class="slide">
+            <h2>Actividad de Comprensión</h2>
+            <p style="color: #244b5a; margin-bottom: 20px;">Demuestra lo que has aprendido:</p>
+
+            <div class="question">
+                <p>Pregunta 1 de 3: ¿Cuál es el punto de partida de cualquier investigación filosófica?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, 'correct', 'Correcto. Los problemas son la base de toda investigación porque nos motivan a buscar soluciones y a observar nuestro entorno con interés.', 'activity1')">A) Los problemas que enfrentamos</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', 'Incorrecto. Los hechos son importantes, pero primero debe existir un problema o pregunta que nos lleve a investigarlos.', 'activity1')">B) Los hechos científicos</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', 'Incorrecto. Las conclusiones son el resultado de la investigación, no el punto de partida.', 'activity1')">C) Las conclusiones previas</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', 'Incorrecto. La filosofía comienza con el reconocimiento de problemas y preguntas sin respuesta.', 'activity1')">D) El conocimiento de expertos</button>
+                </div>
+                <div class="feedback" id="activity1-feedback"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">9</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 10: ACTIVIDAD DE COMPRENSIÓN 2 -->
+        <div class="slide">
+            <h2>Actividad de Comprensión</h2>
+            <p style="color: #244b5a; margin-bottom: 20px;">Pregunta 2 de 3:</p>
+
+            <div class="question">
+                <p>¿A cuál tipo de filosofía pertenece el estudio de la ética y la política?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', 'Incorrecto. La filosofía teórica se enfoca en el ser y la realidad, no en la acción humana.', 'activity2')">A) Filosofía Teórica</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'correct', 'Correcto. La filosofía práctica estudia todo lo hecho por el hombre, incluyendo la ética, la política, la religión y la historia.', 'activity2')">B) Filosofía Práctica</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', 'Incorrecto. La filosofía aplicada usa las teorías para situaciones específicas y contemporáneas.', 'activity2')">C) Filosofía Aplicada</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', 'Incorrecto. Ninguna disciplina matemática se dedica al estudio de la ética y la política.', 'activity2')">D) Filosofía Matemática</button>
+                </div>
+                <div class="feedback" id="activity2-feedback"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">10</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 11: JUEGO EDUCATIVO -->
+        <div class="slide">
+            <h2>Juego: Relaciona Conceptos</h2>
+            <p style="color: #244b5a; margin-bottom: 20px;">
+                Selecciona pares que pertenezcan al mismo tipo de filosofía. Haz clic en dos elementos para relacionarlos.
+            </p>
+
+            <div id="game-message" style="text-align: center; color: #db6015; font-weight: bold; margin-bottom: 20px; display: none;"></div>
+
+            <div class="game-container" id="game-container">
+                <div class="game-card" data-type="teorica" onclick="selectGameCard(this)">Ontología</div>
+                <div class="game-card" data-type="practica" onclick="selectGameCard(this)">Ética</div>
+                <div class="game-card" data-type="teorica" onclick="selectGameCard(this)">Epistemología</div>
+                <div class="game-card" data-type="practica" onclick="selectGameCard(this)">Política</div>
+                <div class="game-card" data-type="practica" onclick="selectGameCard(this)">Historia</div>
+                <div class="game-card" data-type="teorica" onclick="selectGameCard(this)">Estudio del Ser</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="retry-btn" onclick="resetGame()">🔄 Reintentar Juego</button>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">11</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 12: APLICACIÓN PRÁCTICA -->
+        <div class="slide">
+            <h2>Aplicación Práctica</h2>
+            
+            <div class="content-block" style="background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%); border: 2px solid #244b5a;">
+                <h3 style="color: #244b5a;">Una situación cotidiana:</h3>
+                <p><strong>Tu mejor amigo/a te cuenta que ha visto a alguien copiando en un examen. Te pregunta: "¿Debo decirle al profesor o es mejor callarme para no causar problemas?"</strong></p>
+            </div>
+
+            <div class="question">
+                <p>❓ ¿Qué disciplina filosófica te ayudaría a responder esta pregunta?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, 'correct', '✅ ¡Excelente! La Ética es la disciplina que nos ayuda a decidir lo correcto e incorrecto en nuestras acciones. En este caso, te ayuda a reflexionar sobre la honestidad, la lealtad y la responsabilidad moral.', 'practice')">A) La Ética</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', '❌ Aunque la Política estudia la organización social, este problema específico es más ético que político.', 'practice')">B) La Política</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', '❌ La Ontología estudia el ser, no los dilemas morales prácticos.', 'practice')">C) La Ontología</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', '❌ La Historia estudia eventos pasados, no decisiones presentes.', 'practice')">D) La Historia</button>
+                </div>
+                <div class="feedback" id="practice-feedback"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">12</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 13: REPASO FINAL -->
+        <div class="slide">
+            <h2>Repaso Final</h2>
+            <p style="color: #244b5a; margin-bottom: 20px;">Contesta estas 2 preguntas para consolidar tu aprendizaje:</p>
+
+            <div class="question">
+                <p>Pregunta 1: Según lo aprendido, ¿cuál es la relación entre un problema y la investigación?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, 'correct', '✅ Correcto. Los problemas son el punto de partida de toda investigación porque nos motivan a buscar soluciones y respuestas.', 'repaso1')">A) Los problemas son el punto de partida de la investigación</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', '❌ Incorrecto. Esta opción es parcial. Los problemas son esenciales al comienzo, no al final.', 'repaso1')">B) Los problemas solo son importantes al final</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', '❌ Incorrecto. Los problemas son fundamentales en la filosofía.', 'repaso1')">C) Los problemas no tienen relación con la investigación</button>
+                </div>
+                <div class="feedback" id="repaso1-feedback"></div>
+            </div>
+
+            <div class="question">
+                <p>Pregunta 2: ¿Cuál de las siguientes describe mejor a la Filosofía Teórica?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, 'correct', '✅ Correcto. La Filosofía Teórica se ocupa del ser y la realidad a través de disciplinas como la Ontología y la Epistemología.', 'repaso2')">A) Se ocupa del ser y la realidad (Ontología, Epistemología)</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', '❌ Incorrecto. Eso es característica de la Filosofía Práctica.', 'repaso2')">B) Estudia la ética y la política</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'incorrect', '❌ Incorrecto. La Filosofía Aplicada es la que aplica teorías a situaciones específicas.', 'repaso2')">C) Aplica teorías a situaciones contemporáneas</button>
+                </div>
+                <div class="feedback" id="repaso2-feedback"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">13</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 14: METACOGNICIÓN -->
+        <div class="slide">
+            <h2>Reflexión sobre tu Aprendizaje</h2>
+            <p style="color: #244b5a; margin-bottom: 30px;">
+                La metacognición es pensar sobre tu propio pensamiento. Responde estas preguntas:
+            </p>
+
+            <div class="reflection-box">
+                <h3>🧠 ¿Qué aprendí hoy?</h3>
+                <textarea class="reflection-input" placeholder="Escribe los conceptos principales que ahora entiendes sobre los problemas filosóficos..."></textarea>
+            </div>
+
+            <div class="reflection-box">
+                <h3>⭐ ¿Qué fue lo más importante o interesante?</h3>
+                <textarea class="reflection-input" placeholder="Describe qué concepto o idea te pareció más relevante y por qué..."></textarea>
+            </div>
+
+            <div class="reflection-box">
+                <h3>🤔 ¿Qué preguntas me quedan?</h3>
+                <textarea class="reflection-input" placeholder="¿Hay algo que aún no comprendas completamente? ¿Qué te gustaría explorar más?"></textarea>
+            </div>
+
+            <p style="text-align: center; margin-top: 30px; color: #244b5a; font-style: italic;">
+                ✨ Estas reflexiones te ayudan a consolidar tu aprendizaje
+            </p>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                <div class="slide-counter"><span id="current-slide">14</span> / <span id="total-slides">15</span></div>
+                <button class="nav-btn" onclick="nextSlide()">➡️</button>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 15: CIERRE Y RECONOCIMIENTO -->
+        <div class="slide">
+            <div style="text-align: center; margin-top: 40px;">
+                <div class="success-badge">🎉 ¡FELICIDADES! 🎉</div>
+                
+                <h2 style="margin-top: 40px;">Has Completado la Lección 2</h2>
+                
+                <div style="background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%); border-radius: 12px; padding: 30px; margin: 30px 0;">
+                    <p style="font-size: 1.2em; color: #244b5a; line-height: 1.8;">
+                        <strong>Ahora comprendes:</strong><br><br>
+                        ✅ Qué es un problema filosófico y su importancia<br><br>
+                        ✅ Las disciplinas principales de la filosofía<br><br>
+                        ✅ Cómo aplicar la filosofía a situaciones cotidianas<br><br>
+                        ✅ La relación entre problemas e investigación
+                    </p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #db6015 0%, #f7be00 100%); border-radius: 12px; padding: 25px; margin: 30px 0; color: white;">
+                    <h3 style="color: white; margin-bottom: 15px;">🌟 Sello de Logro</h3>
+                    <p style="font-size: 1.15em; color: white;">
+                        Has demostrado excelente comprensión de los problemas fundamentales de la filosofía. ¡Sigue adelante con confianza!
+                    </p>
+                </div>
+
+                <p style="margin-top: 40px; color: #244b5a; font-size: 1.15em;">
+                    <strong>Próximas lecciones:</strong><br>
+                    Prepárate para profundizar en cada disciplina filosófica
+                </p>
+
+                <div class="nav-buttons" style="justify-content: center; margin-top: 50px;">
+                    <button class="nav-btn" onclick="prevSlide()">⬅️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        // Actualizar contador de diapositivas
+        function updateSlideCounter() {
+            const counters = document.querySelectorAll('#current-slide');
+            counters.forEach(counter => counter.textContent = currentSlide + 1);
+        }
+
+        // Mostrar diapositiva actual
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            } else if (n < 0) {
+                currentSlide = 0;
+            } else {
+                currentSlide = n;
+            }
+            
+            slides[currentSlide].classList.add('active');
+            updateSlideCounter();
+            window.scrollTo(0, 0);
+        }
+
+        // Navegar a siguiente diapositiva
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Navegar a diapositiva anterior
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Verificar respuesta en actividades
+        function checkAnswer(button, correctness, feedback, activityId) {
+            const buttons = button.parentElement.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            const feedbackDiv = document.getElementById(activityId + '-feedback');
+            
+            if (correctness === 'correct') {
+                button.classList.add('selected-correct');
+                feedbackDiv.classList.add('correct', 'show');
+                feedbackDiv.innerHTML = `<span class="feedback-icon">✅</span><strong>${feedback}</strong>`;
+            } else {
+                button.classList.add('selected-incorrect');
+                feedbackDiv.classList.add('incorrect', 'show');
+                feedbackDiv.innerHTML = `<span class="feedback-icon">❌</span><strong>${feedback}</strong><br><button class="retry-btn" onclick="retryQuestion('${activityId}')">Intentar nuevamente</button>`;
+            }
+        }
+
+        // Reintentar pregunta
+        function retryQuestion(activityId) {
+            const buttons = document.getElementById(activityId + '-feedback').parentElement.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('selected-correct', 'selected-incorrect');
+            });
+            document.getElementById(activityId + '-feedback').classList.remove('correct', 'incorrect', 'show');
+            document.getElementById(activityId + '-feedback').innerHTML = '';
+        }
+
+        // Exploración visual
+        function toggleExplore(topic) {
+            const content = document.getElementById(topic + '-content');
+            const allContents = document.querySelectorAll('.explore-content');
+            
+            allContents.forEach(el => {
+                if (el.id !== topic + '-content') {
+                    el.classList.remove('show');
+                }
+            });
+            
+            content.classList.toggle('show');
+        }
+
+        // Juego educativo
+        let selectedCards = [];
+        let matchedPairs = 0;
+
+        function selectGameCard(card) {
+            if (card.classList.contains('matched')) return;
+            
+            card.style.background = '#f7be00';
+            card.style.color = '#244b5a';
+            selectedCards.push(card);
+            
+            if (selectedCards.length === 2) {
+                setTimeout(() => checkMatch(), 500);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = selectedCards;
+            const match = card1.dataset.type === card2.dataset.type;
+            
+            if (match) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                if (matchedPairs === 3) {
+                    const gameMsg = document.getElementById('game-message');
+                    gameMsg.style.display = 'block';
+                    gameMsg.innerHTML = '🎉 ¡Excelente! ¡Has completado el juego correctamente!';
+                }
+            } else {
+                card1.style.background = 'white';
+                card1.style.color = '#244b5a';
+                card1.style.borderColor = '#db6015';
+                card2.style.background = 'white';
+                card2.style.color = '#244b5a';
+                card2.style.borderColor = '#db6015';
+            }
+            selectedCards = [];
+        }
+
+        function resetGame() {
+            const cards = document.querySelectorAll('.game-card');
+            cards.forEach(card => {
+                card.classList.remove('matched');
+                card.style.background = 'white';
+                card.style.color = '#244b5a';
+                card.style.borderColor = '#db6015';
+            });
+            selectedCards = [];
+            matchedPairs = 0;
+            document.getElementById('game-message').style.display = 'none';
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Inicializar
+        showSlide(0);
+    </script>
+</body>
+</html>
